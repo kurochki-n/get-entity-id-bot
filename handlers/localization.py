@@ -3,9 +3,27 @@ import html
 from typing import Any
 
 from aiogram.types import (
-    Animation, Audio, ChatShared, Contact, Dice, Document, Location,
-    MessageEntity, PhotoSize, Poll, SharedUser, Sticker, Venue, Video,
-    VideoNote, Voice, PaidMediaInfo, Story, Game, Invoice, Giveaway
+    Animation,
+    Audio,
+    ChatShared,
+    Contact,
+    Dice,
+    Document,
+    Location,
+    MessageEntity,
+    PhotoSize,
+    Poll,
+    SharedUser,
+    Sticker,
+    Venue,
+    Video,
+    VideoNote,
+    Voice,
+    PaidMediaInfo,
+    Story,
+    Game,
+    Invoice,
+    Giveaway,
 )
 
 
@@ -43,9 +61,9 @@ def _format_value(data: dict[str, Any], indent: int = 0) -> str:
 def start_message() -> str:
     """Return the bot's start/welcome message."""
     return (
-        '<b>Бот поможет узнать ID любого объекта в Telegram.</b>\n\n'
-        'Чтобы узнать ID пользователя, бота, группы или канала, нажмите соответствующую кнопку.\n\n'
-        'Чтобы узнать ID другого объекта, отправьте его в чат. Например, это может быть стикер или премиум эмодзи.'
+        "<b>Бот поможет узнать ID любого объекта в Telegram.</b>\n\n"
+        "Чтобы узнать ID пользователя, бота, группы или канала, нажмите соответствующую кнопку.\n\n"
+        "Чтобы узнать ID другого объекта, отправьте его в чат. Например, это может быть стикер или премиум эмодзи."
     )
 
 
@@ -81,7 +99,9 @@ def voice(v: Voice) -> str:
 
 def photo(photos: list[PhotoSize]) -> str:
     """Format list of PhotoSize objects into HTML string with all properties."""
-    return "<b>PhotoSize</b>\n\n" + "\n\n".join(_format_value(p.model_dump()) for p in photos)
+    return "<b>PhotoSize</b>\n\n" + "\n\n".join(
+        _format_value(p.model_dump()) for p in photos
+    )
 
 
 def video(vid: Video) -> str:
@@ -165,5 +185,9 @@ def custom_emoji(html_emoji: str, entity: MessageEntity) -> str:
     Returns:
         HTML-formatted string with emoji, entity properties, and HTML text.
     """
-    base_emoji = re.search(r'>([^<]+)<', html_emoji).group(1)
-    return f"<b>MessageEntity (custom_emoji)</b>\n\nemoji: <code>{base_emoji}</code>\n" + _format_value(entity.model_dump()) + f"\nhtml_text: <code>{html.escape(html_emoji)}</code>"
+    base_emoji = re.search(r">([^<]+)<", html_emoji).group(1)
+    return (
+        f"<b>MessageEntity (custom_emoji)</b>\n\nemoji: <code>{base_emoji}</code>\n"
+        + _format_value(entity.model_dump())
+        + f"\nhtml_text: <code>{html.escape(html_emoji)}</code>"
+    )

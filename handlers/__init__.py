@@ -10,7 +10,7 @@ def setup_routers() -> Router:
     Returns:
         Router: The main router with all handlers included.
     """
-    
+
     router = Router()
     router.include_routers(user_router)
     return router

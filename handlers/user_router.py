@@ -14,7 +14,9 @@ router = Router()
 @router.message(Command("start"))
 async def start_handler(message: Message) -> None:
     """Handle /start command and send welcome message with keyboard."""
-    await message.answer(text=loc.start_message(), reply_markup=kb.choice_keyboard(int(time.time())))
+    await message.answer(
+        text=loc.start_message(), reply_markup=kb.choice_keyboard(int(time.time()))
+    )
 
 
 @router.message(F.chat_shared)
@@ -137,10 +139,12 @@ async def giveaway_handler(message: Message) -> None:
     await message.answer(text=loc.giveaway(message.giveaway))
 
 
-@router.message(F.entities.func(lambda entities: any(e.type == "custom_emoji" for e in entities)))
+@router.message(
+    F.entities.func(lambda entities: any(e.type == "custom_emoji" for e in entities))
+)
 async def custom_emoji_handler(message: Message) -> None:
     """Handle messages with custom emoji and display emoji information."""
-    html_emoji = re.findall(r'<tg-emoji[^>]*>.*?</tg-emoji>', message.html_text)
+    html_emoji = re.findall(r"<tg-emoji[^>]*>.*?</tg-emoji>", message.html_text)
     i = 0
     for entity in message.entities:
         if entity.type == "custom_emoji":
